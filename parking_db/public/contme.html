@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Final Task Demo — Contact Form + Carousel + Visitor Counter</title>
+  <style>
+    /* ===== Minimal, component-scoped styles (no frameworks) ===== */
+    :root {
+      --accent: #2b6cb0;
+      --bg: #0f1219;
+      --card: #151a24;
+      --muted: #9aa3af;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+      --err: #ef4444;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Helvetica, Arial, sans-serif;
+      color: #e5e7eb;
+      background: var(--bg);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    h1,
+    h2 {
+      margin: 0 0 12px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid #202635;
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .stack {
+      display: grid;
+      gap: 10px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border: 1px solid #2f3a4f;
+      color: #cbd5e1;
+    }
+
+    .btn:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .ok {
+      color: var(--ok);
+    }
+
+    .warn {
+      color: var(--warn);
+    }
+
+    .err {
+      color: var(--err);
+    }
+
+    /* form */
+    .form label {
+      display: grid;
+      gap: 6px;
+    }
+
+    .form input,
+    .form textarea,
+    .form select {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #2f3a4f;
+      outline: none;
+      background: #0c1018;
+      color: #e5e7eb;
+    }
+
+    .form input:focus,
+    .form textarea:focus {
+      border-color: #446088;
+      box-shadow: 0 0 0 3px rgba(43, 108, 176, .25);
+    }
+
+    .row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .chip {
+      display: inline-grid;
+      place-items: center;
+      font-size: .85rem;
+      padding: 6px 10px;
+      background: #0c1018;
+      border: 1px solid #253047;
+      border-radius: 999px;
+    }
+
+    /* carousel */
+    .carousel {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+    }
+
+    .slides {
+      display: flex;
+      transition: transform .4s ease-in-out;
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 260px;
+      display: grid;
+      place-items: center;
+      background: #0c1018;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .car-ctrl {
+      position: absolute;
+      inset: auto 12px 12px;
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    .dotbar {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 12px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #475569;
+      opacity: .6;
+    }
+
+    .dot.active {
+      background: #e5e7eb;
+      opacity: 1;
+    }
+
+    /* counter */
+    .kpi {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .k {
+      background: #0c1018;
+      border: 1px solid #253047;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .k .big {
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: .9rem;
+      color: #9aa3af;
+    }
+
+    @media (max-width:860px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .kpi {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container stack">
+    <h1>Final Project</h1>
+    <!-- <p class="muted">Includes: HTML-validated + JS-sanitized contact form, a vanilla-JS carousel, and a visitor
+            counter using <code>localStorage</code>.</p> -->
+
+    <!-- =================== CAROUSEL =================== -->
+    <section class="card stack" aria-labelledby="car-title">
+      <div class="row" style="justify-content:space-between; align-items:flex-end;">
+        <div>
+          <h2 id="car-title">Image Carousel</h2>
+          <!-- <p class="muted">Next/Prev + dots + auto-rotate (pause on hover).</p> -->
+        </div>
+      </div>
+
+      <div class="carousel" id="carousel" tabindex="0" aria-roledescription="carousel" aria-label="Gallery">
+        <div class="slides" id="slides">
+          <div class="slide"><img src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=1200"
+              alt="City parking at dusk"></div>
+          <div class="slide"><img src="https://images.unsplash.com/photo-1493238792000-8113da705763?q=80&w=1200"
+              alt="Aerial lot view"></div>
+          <div class="slide"><img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?q=80&w=1200"
+              alt="Highway at night"></div>
+          <div class="slide"><img src="https://cdn.pixabay.com/photo/2016/03/22/00/45/multi-storey-car-park-1271919_1280.jpg"
+              alt="Highway at night">
+          </div>
+          <div class="slide"><img src="https://cdn.pixabay.com/photo/2021/11/13/19/28/cars-6792173_1280.jpg"
+              alt="Highway at night">
+          </div>
+        </div>
+        <div class="car-ctrl" aria-hidden="true">
+          <button class="btn ghost" id="prevBtn" type="button">◀︎ Prev</button>
+          <button class="btn ghost" id="nextBtn" type="button">Next ▶︎</button>
+        </div>
+        <div class="dotbar" id="dotbar" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- =================== VISITOR COUNTER =================== -->
+    <section class="card stack" aria-labelledby="vc-title">
+      <h2 id="vc-title">Visitor Counter</h2>
+      <p class="muted">Counts page views on this browser using <code>localStorage</code>. Use a backend to track
+        global visitors (see notes below).</p>
+      <div class="kpi">
+        <div class="k">
+          <div>Page views (this browser)</div>
+          <div class="big" id="pv">0</div>
+        </div>
+        <div class="k">
+          <div>Unique visit? (this device)</div>
+          <div class="big" id="uniq">—</div>
+        </div>
+        <div class="k">
+          <div>First seen (this device)</div>
+          <div class="big" id="firstSeen">—</div>
+        </div>
+      </div>
+      <div class="footer">
+        <strong>How to make it global:</strong> send an event to your server (date, IP hash, user-agent),
+        increment in a database (e.g., Redis/MySQL). Return the total to display client-side.
+      </div>
+    </section>
+
+    <!-- =================== CONTACT FORM =================== -->
+    <section class="card stack" aria-labelledby="cf-title">
+      <h2 id="cf-title">Contact Me</h2>
+      <form id="contactForm" class="form stack" novalidate>
+        <div class="grid-2">
+          <label>
+            <span>Name</span>
+            <!-- HTML validation -->
+            <input name="name" type="text" required minlength="2" maxlength="50" pattern="^[A-Za-zÀ-ÖØ-öø-ÿ' -]{2,50}$"
+              placeholder="Your name" />
+            <small class="muted">2–50 letters; spaces and ‘- allowed.</small>
+          </label>
+          <label>
+            <span>Email</span>
+            <input name="email" type="email" required placeholder="you@example.com" />
+            <small class="muted">Valid email address.</small>
+          </label>
+        </div>
+
+        <div class="grid-2">
+          <label>
+            <span>Subject</span>
+            <input name="subject" type="text" required minlength="3" maxlength="80" placeholder="Subject" />
+            <small class="muted">This field is required.</small>
+          </label>
+          <label>
+            <span>Phone (optional)</span>
+            <input name="phone" type="tel" inputmode="numeric" pattern="^[0-9]{7,15}$" placeholder="0812345678" />
+            <small class="muted">Digits only, 7–15 numbers.</small>
+          </label>
+        </div>
+
+        <label>
+          <span>Message</span>
+          <textarea name="message" rows="5" required minlength="10" maxlength="1000"
+            placeholder="Hey, I’d like to get in touch…"></textarea>
+        </label>
+
+        <div class="row">
+          <button class="btn" type="submit">Send</button>
+          <button class="btn ghost" type="reset">Reset</button>
+          <span id="formStatus" class="muted" role="status" aria-live="polite"></span>
+        </div>
+
+        <!-- Sanitized preview (for demo/grading) -->
+        <details>
+          <summary>Show sanitized payload (demo)</summary>
+          <pre id="preview" style="white-space:pre-wrap;"></pre>
+        </details>
+      </form>
+    </section>
+  </div>
+
+  <!-- ===== Footer ===== -->
+  <footer id="bottom" class="footer" style="color: white; text-align: center;">
+    <p>© <span id="year"></span> Parking. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+
+    /* ===================== UTILS (Sanitization) ===================== */
+    // Remove HTML tags and escape special characters to prevent injection.
+    const stripTags = (s) => s.replace(/<\/?[^>]+(>|$)/g, "");
+    const escapeHTML = (s) =>
+      s.replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    const sanitize = (s) => escapeHTML(stripTags(String(s || "").trim()));
+
+    /* ===================== CAROUSEL (Vanilla JS) ===================== */
+    (function initCarousel() {
+      const slidesEl = document.getElementById("slides");
+      const carousel = document.getElementById("carousel");
+      const prevBtn = document.getElementById("prevBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const dotbar = document.getElementById("dotbar");
+
+      const total = slidesEl.children.length;
+      let index = 0;
+      let timer = null;
+
+      // Create dots
+      for (let i = 0; i < total; i++) {
+        const d = document.createElement("div");
+        d.className = "dot" + (i === 0 ? " active" : "");
+        d.dataset.idx = i;
+        d.addEventListener("click", () => goTo(i));
+        dotbar.appendChild(d);
+      }
+      const dots = [...dotbar.children];
+
+      function goTo(i) {
+        index = (i + total) % total;
+        slidesEl.style.transform = `translateX(-${index * 100}%)`;
+        dots.forEach((d, k) => d.classList.toggle("active", k === index));
+      }
+      function next() { goTo(index + 1); }
+      function prev() { goTo(index - 1); }
+
+      prevBtn.addEventListener("click", prev);
+      nextBtn.addEventListener("click", next);
+
+      // Keyboard support
+      carousel.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") next();
+        if (e.key === "ArrowLeft") prev();
+      });
+
+      // Auto-rotate with pause on hover
+      const start = () => timer = setInterval(next, 4000);
+      const stop = () => { if (timer) clearInterval(timer); };
+      carousel.addEventListener("mouseenter", stop);
+      carousel.addEventListener("mouseleave", start);
+      start();
+    })();
+
+    /* ===================== VISITOR COUNTER (JS only) ===================== */
+    
+
+    /* ===================== CONTACT FORM ===================== */
+    (function contactForm() {
+      const form = document.getElementById("contactForm");
+      const status = document.getElementById("formStatus");
+      const preview = document.getElementById("preview");
+
+      // Helper: HTML validity summary
+      function collectValidityErrors(f) {
+        const msgs = [];
+        [...f.elements].forEach((el) => {
+          if (el.willValidate && !el.checkValidity()) {
+            // Compose a friendly message
+            const label = (el.name || el.id || "Field");
+            if (el.validity.valueMissing) msgs.push(`${label}: required.`);
+            if (el.validity.typeMismatch) msgs.push(`${label}: invalid type.`);
+            if (el.validity.patternMismatch) msgs.push(`${label}: wrong format.`);
+            if (el.validity.tooShort) msgs.push(`${label}: too short.`);
+            if (el.validity.tooLong) msgs.push(`${label}: too long.`);
+          }
+        });
+        return msgs;
+      }
+
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        // 1) HTML validation first
+        const errors = collectValidityErrors(form);
+        if (errors.length) {
+          status.textContent = "Please fix: " + errors.join(" ");
+          status.className = "err";
+          return;
+        }
+
+        // 2) Sanitize every field
+        const data = {
+          name: sanitize(form.name.value),
+          email: sanitize(form.email.value),
+          subject: sanitize(form.subject.value),
+          phone: sanitize(form.phone.value),
+          message: sanitize(form.message.value),
+        };
+
+        // 3) OPTIONAL: extra JS validation
+        // Simple heuristic: message must contain at least one space (>= 2 words)
+        if (!/\S+\s+\S+/.test(data.message)) {
+          status.textContent = "Message: please provide a bit more detail.";
+          status.className = "warn";
+          return;
+        }
+
+        // DEMO: show sanitized payload (what you'd send to server)
+        preview.textContent = JSON.stringify(data, null, 2);
+
+        // Simulate successful send
+        status.textContent = "Message sanitized and ready to send ✅";
+        status.className = "ok";
+
+        // In a real app, send with fetch():
+        // fetch('/api/contact', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) })
+        //   .then(r => r.ok ? status.textContent='Sent!' : Promise.reject(r.statusText))
+        //   .catch(() => { status.textContent='Send failed'; status.className='err'; });
+      });
+
+      // Keep live status as users type (helps grading)
+      form.addEventListener("input", () => {
+        const errors = collectValidityErrors(form);
+        if (errors.length) {
+          status.textContent = errors[0];
+          status.className = "muted";
+        } else {
+          status.textContent = "Looks good.";
+          status.className = "ok";
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>

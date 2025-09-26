@@ -1,0 +1,674 @@
+:root {
+  --bg: #0f1219;
+  --card: #1b2030;
+  --text: #eaf0ff;
+  --muted: #9fb0d0;
+  --accent: #4f7cff;
+  --ok: #3ccf7a;
+  --err: #ff5b6b;
+  --warn: #f5a524;
+  --radius: 16px;
+  --shadow: 0 6px 24px rgba(0, 0, 0, .25);
+  --table-row-h: 56px;
+}
+
+* {
+  box-sizing: border-box
+}
+
+body {
+  margin: 0;
+  font: 16px/1.6 system-ui, Segoe UI, Inter, sans-serif;
+  color: var(--text);
+  background: var(--bg)
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none
+}
+
+a:hover {
+  text-decoration: underline
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px
+}
+
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 0;
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+  cursor: pointer
+}
+
+.btn[disabled] {
+  opacity: .6;
+  cursor: not-allowed
+}
+
+.btn.info { background: #0ea5e9; }
+.btn.warn { background: #f59e0b; }
+.btn.danger { background: var(--err); }
+
+.btn.sm {
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: .9rem;
+}
+
+input,
+select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #111
+}
+
+/* Normalize autofill colors so saved credentials match manual input */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: #fff !important;
+  caret-color: #fff !important;
+  /* Use large inset box-shadow to override the yellow autofill */
+  -webkit-box-shadow: 0 0 0px 1000px #121623 inset !important;
+  box-shadow: 0 0 0px 1000px #121623 inset !important;
+  border-color: #2a3146 !important;
+  transition: background-color 99999s ease-in-out 0s !important;
+}
+
+/* Firefox */
+input:-moz-autofill,
+textarea:-moz-autofill,
+select:-moz-autofill {
+  color: #fff !important;
+  caret-color: #fff !important;
+  box-shadow: 0 0 0px 1000px #121623 inset !important;
+  border-color: #2a3146 !important;
+}
+
+/* If a form uses the .form theme, keep autofill consistent with that look */
+.form input:-webkit-autofill,
+.form input:-webkit-autofill:hover,
+.form input:-webkit-autofill:focus,
+.form textarea:-webkit-autofill,
+.form textarea:-webkit-autofill:hover,
+.form textarea:-webkit-autofill:focus,
+.form select:-webkit-autofill,
+.form select:-webkit-autofill:hover,
+.form select:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0px 1000px #0c1018 inset !important;
+  box-shadow: 0 0 0px 1000px #0c1018 inset !important;
+  border-color: #2f3a4f !important;
+}
+
+.form input:-moz-autofill,
+.form textarea:-moz-autofill,
+.form select:-moz-autofill {
+  box-shadow: 0 0 0px 1000px #0c1018 inset !important;
+  border-color: #2f3a4f !important;
+}
+
+/* ===== Force white autofill variant (requested) ===== */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus,
+select:-webkit-autofill,
+select:-webkit-autofill:hover,
+select:-webkit-autofill:focus {
+  -webkit-text-fill-color: #000 !important;
+  caret-color: #000 !important;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  border-color: #d1d5db !important;
+}
+
+input:-moz-autofill,
+textarea:-moz-autofill,
+select:-moz-autofill {
+  color: #000 !important;
+  caret-color: #000 !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  border-color: #d1d5db !important;
+}
+
+/* .form themed autofill to white as well */
+.form input:-webkit-autofill,
+.form input:-webkit-autofill:hover,
+.form input:-webkit-autofill:focus,
+.form textarea:-webkit-autofill,
+.form textarea:-webkit-autofill:hover,
+.form textarea:-webkit-autofill:focus,
+.form select:-webkit-autofill,
+.form select:-webkit-autofill:hover,
+.form select:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  border-color: #d1d5db !important;
+  -webkit-text-fill-color: #000 !important;
+  caret-color: #000 !important;
+}
+
+.form input:-moz-autofill,
+.form textarea:-moz-autofill,
+.form select:-moz-autofill {
+  box-shadow: 0 0 0 1000px #ffffff inset !important;
+  border-color: #d1d5db !important;
+  color: #000 !important;
+  caret-color: #000 !important;
+}
+
+label span {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px
+}
+
+.grid {
+  display: grid;
+  gap: 16px
+}
+
+.grid.cols-2 {
+  grid-template-columns: 1fr 1fr
+}
+
+.grid.cols-3 {
+  grid-template-columns: repeat(3, 1fr)
+}
+
+.grid.cols-4 {
+  grid-template-columns: repeat(4, 1fr)
+}
+
+.grid.cols-5 {
+  grid-template-columns: repeat(5, 1fr)
+}
+
+.legend {
+  display: flex;
+  gap: 12px;
+  align-items: center
+}
+
+.badge {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: #2a3146;
+  color: #cfe
+}
+
+.badge.ok {
+  background: #123b2a
+}
+
+.badge.busy {
+  background: #3a1117
+}
+
+.badge.res {
+  background: #3a2a12
+}
+
+.badge.maint {
+  background: #2d2d2d
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse
+}
+
+.table-wrap .table thead th {
+  font-weight: 700;
+  border-bottom: 1px solid #2a3146;
+  color: var(--text);
+}
+.table-wrap .table tbody tr:nth-child(even) {
+  background: #151a27;
+}
+.table-wrap .table tbody tr:hover {
+  background: #1a2132;
+}
+.table-wrap .table th,
+.table-wrap .table td {
+  padding: 10px 12px;
+}
+
+.table.tidy thead th {
+  font-weight: 700;
+  border-bottom: 1px solid #2a3146;
+}
+.table.tidy tbody tr:nth-child(even) {
+  background: #1b2436;
+}
+.table.tidy tbody tr:hover {
+  background: #222d44;
+}
+
+.table th,
+.table td {
+  padding: 10px;
+  border-bottom: 1px solid #2a3146;
+  text-align: left
+}
+
+.hero {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center
+}
+
+@media (max-width:900px) {
+  .hero {
+    grid-template-columns: 1fr
+  }
+
+  .grid.cols-2,
+  .grid.cols-3,
+  .grid.cols-4,
+  .grid.cols-5 {
+    grid-template-columns: 1fr
+  }
+}
+
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  background: #1f273a;
+  color: #fff;
+  padding: 12px 16px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  display: none
+}
+
+.toast.show {
+  display: block
+}
+
+.focus-ring:focus {
+  outline: 3px solid #91b4ff;
+  outline-offset: 2px
+}
+
+.sticky-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #0c1020;
+  padding: 12px;
+  display: none
+}
+
+@media (max-width:768px) {
+  .sticky-cta {
+    display: block
+  }
+}
+
+/* ===== Minimal, component-scoped styles (no frameworks) ===== */
+:root {
+  --accent: #2b6cb0;
+  --bg: #0f1219;
+  --card: #151a24;
+  --muted: #9aa3af;
+  --ok: #22c55e;
+  --warn: #f59e0b;
+  --err: #ef4444;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Inter, Helvetica, Arial, sans-serif;
+  color: #e5e7eb;
+  background: var(--bg);
+}
+
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+h1,
+h2 {
+  margin: 0 0 12px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid #202635;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.stack {
+  display: grid;
+  gap: 10px;
+}
+
+.btn {
+  appearance: none;
+  border: 0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn.sm {
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: .9rem;
+}
+
+.btn.ghost {
+  background: transparent;
+  border: 1px solid #2f3a4f;
+  color: #cbd5e1;
+}
+
+.btn:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.ok {
+  color: var(--ok);
+}
+
+.warn {
+  color: var(--warn);
+}
+
+.admin-kpis .card h3 {
+  margin: 0 0 6px 0;
+}
+
+.kpi-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.admin-sections {
+  gap: 16px;
+}
+
+.table-wrap { border-radius: 12px; }
+
+/* Variant: limit to ~5 data rows, keep header visible */
+.table-wrap.rows-5 {
+  max-height: calc(var(--table-row-h) * 5 + 48px);
+  overflow-y: auto;
+  overflow-x: auto;
+  border: 1px solid #2a3146;
+  background: #0f1219;
+}
+.table-wrap.rows-5 thead th {
+  position: sticky;
+  top: 0;
+  background: #0f1219;
+  z-index: 1;
+}
+.table-wrap.rows-5 tbody tr {
+  height: var(--table-row-h);
+}
+
+/* Admin cards dark polish */
+.admin-kpis .card,
+.admin-sections .card {
+  background: var(--card);
+  border: 1px solid #253047;
+}
+.admin-sections h3 {
+  margin: 0 0 10px 0;
+  font-weight: 800;
+}
+
+/* Details control as subtle button in dark theme */
+details.edit > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid #2a3146;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #cbd5e1;
+  background: transparent;
+}
+details.edit[open] > summary {
+  background: #101521;
+}
+details.edit > summary::-webkit-details-marker { display: none; }
+
+/* Collapsible inline editors */
+details.edit {
+  margin-top: 6px;
+}
+details.edit > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border: 1px solid #2f3a4f;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #cbd5e1;
+}
+details.edit[open] > summary {
+  background: #0c1018;
+}
+details.edit > summary::-webkit-details-marker { display: none; }
+
+.err {
+  color: var(--err);
+}
+
+/* form */
+.form label {
+  display: grid;
+  gap: 6px;
+}
+
+.form input,
+.form textarea,
+.form select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  outline: none;
+  background: #ffffff;
+  color: #111;
+}
+
+.form input:focus,
+.form textarea:focus {
+  border-color: #446088;
+  box-shadow: 0 0 0 3px rgba(43, 108, 176, .25);
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.chip {
+  display: inline-grid;
+  place-items: center;
+  font-size: .85rem;
+  padding: 6px 10px;
+  background: #0c1018;
+  border: 1px solid #253047;
+  border-radius: 999px;
+}
+
+/* carousel */
+.carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.slides {
+  display: flex;
+  transition: transform .4s ease-in-out;
+}
+
+.slide {
+  min-width: 100%;
+  height: 260px;
+  display: grid;
+  place-items: center;
+  background: #0c1018;
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.car-ctrl {
+  position: absolute;
+  inset: auto 12px 12px;
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.dotbar {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 12px;
+  display: flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #475569;
+  opacity: .6;
+}
+
+.dot.active {
+  background: #e5e7eb;
+  opacity: 1;
+}
+
+/* counter */
+.kpi {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.k {
+  background: #0c1018;
+  border: 1px solid #253047;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.k .big {
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.footer {
+  margin-top: auto;
+  font-size: .9rem;
+  color: #9aa3af;
+}
+
+/* Scrollable table body limited to ~5 rows; header stays visible */
+.table.scroll-rows-5 thead,
+.table.scroll-rows-5 tbody tr {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+.table.scroll-rows-5 thead {
+  display: table;
+  width: 100%;
+  table-layout: fixed;
+}
+.table.scroll-rows-5 tbody {
+  display: block;
+  max-height: calc(var(--table-row-h) * 5);
+  overflow-y: auto;
+}
+.table.scroll-rows-5 thead th {
+  position: sticky;
+  top: 0;
+  background: var(--card);
+  z-index: 1;
+}
+.table.scroll-rows-5 th,
+.table.scroll-rows-5 td {
+  padding: 8px 10px;
+}
+
+@media (max-width:860px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi {
+    grid-template-columns: 1fr;
+  }
+}

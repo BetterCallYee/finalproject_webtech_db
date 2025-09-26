@@ -1,0 +1,35 @@
+<div class="container py-5">
+    <h2 class="mb-4 text-center">🚗 Car Parking Database</h2>
+    <p class="text-center">
+      Welcome, <strong><?php echo htmlspecialchars($_SESSION['driver_id']); ?></strong>
+      (Role: <strong><?php echo htmlspecialchars($_SESSION['role']); ?></strong>)
+    </p>
+    <div class="text-center mb-4">
+      <a class="btn btn-danger" href="logout.php">Logout</a>
+    </div>
+
+    <!-- ADMIN MENU -->
+    <?php if (is_admin()): ?>
+      <h4 class="section-title">🔧 Admin Functions</h4>
+      <a href="admin/drivers.php" class="btn btn-primary btn-block">Manage Drivers</a>
+      <a href="admin/drivers_create.php" class="btn btn-success btn-block">Add Driver</a>
+      <a href="parking_lot.php" class="btn btn-outline-primary btn-block">Parking Lots</a>
+      <a href="spot.php" class="btn btn-outline-primary btn-block">Spots</a>
+      <a href="rate_plan.php" class="btn btn-outline-primary btn-block">Rate Plans</a>
+      <a href="payment.php" class="btn btn-outline-primary btn-block">Payments</a>
+      <a href="ticket.php" class="btn btn-outline-primary btn-block">Tickets</a>
+    <?php endif; ?>
+
+    <!-- USER MENU -->
+    <?php if (!is_admin()): ?>
+      <h4 class="section-title">👤 User Functions</h4>
+      <a href="dashboard.php" class="btn btn-outline-primary btn-block">My Dashboard</a>
+      <a href="vehicle.php" class="btn btn-outline-primary btn-block">My Vehicles</a>
+      <a href="ticket.php" class="btn btn-outline-primary btn-block">My Tickets</a>
+      <a href="payment.php" class="btn btn-outline-primary btn-block">My Payments</a>
+    <?php endif; ?>
+
+    <!-- Common pages (available for both) -->
+    <h4 class="section-title">📄 Common Pages</h4>
+    <a href="profile.php" class="btn btn-secondary btn-block">Profile</a>
+    <a href="page.php" class="btn btn-secondary btn-block">General Page</a>

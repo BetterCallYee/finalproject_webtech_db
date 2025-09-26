@@ -1,0 +1,12 @@
+CREATE TABLE IF NOT EXISTS contact_issue (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  email VARCHAR(160) NOT NULL,
+  subject VARCHAR(160) NOT NULL,
+  message TEXT NOT NULL,
+  page_url VARCHAR(255) NULL,
+  user_agent VARCHAR(255) NULL,
+  ip_addr VARBINARY(16) NULL,
+  status ENUM('new','triaged','closed') NOT NULL DEFAULT 'new',
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
